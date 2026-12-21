@@ -37,7 +37,7 @@ const PHYSICS_DT: Duration = Duration::from_micros(16_667);
 const MAX_FRAME_TIME: Duration = Duration::from_millis(250);
 /// Representation of the application state. In this example, a box will bounce around the screen.
 const NUM_LifeS: u64 = 5000;
-const Life_SIZE: i16 = 5;
+
 /// Grid cell size. Must be at least the largest interaction distance, which
 /// for box collisions is the largest Life size. Bigger = more checks.
 
@@ -48,14 +48,14 @@ fn main() -> Result<(), Error> {
 
     // spawning random Lifes
     let mut lifes: Vec<Life> = Vec::with_capacity(NUM_LifeS as usize);
-    let size = Life_SIZE;
+
     let max_x = world.window_width.saturating_sub(1) as f64;
     let max_y = world.window_height.saturating_sub(1) as f64;
 
     for _ in 0..NUM_LifeS {
         let p = Life {
             body: Body {
-                size,
+                size: 5,
                 x: rng.random_range(0.0..=max_x),
                 y: rng.random_range(0.0..=max_y),
                 vel_x: rng.random_range(-50.0..=50.0),
@@ -76,7 +76,7 @@ fn main() -> Result<(), Error> {
 
     let p = Life {
         body: Body {
-            size,
+            size: 30,
             x: rng.random_range(0.0..=max_x),
             y: rng.random_range(0.0..=max_y),
             vel_x: rng.random_range(-50.0..=50.0),
@@ -91,7 +91,7 @@ fn main() -> Result<(), Error> {
             health: 1,
         },
         species: Species::Pred_Bacteria(Pred_Bacteria {
-            food: 10,
+            food: 0,
             reproduce: false,
         }),
     };
@@ -189,7 +189,7 @@ fn main() -> Result<(), Error> {
                                         pred.reproduce = false;
                                         newborns.push(Life {
                                             body: Body {
-                                                size,
+                                                size:30,
                                                 x: p.body.x
                                                     + rng.random_range(
                                                         (p.body.size as f64)
@@ -218,7 +218,7 @@ fn main() -> Result<(), Error> {
                                                 health: 1,
                                             },
                                             species: Species::Pred_Bacteria(Pred_Bacteria {
-                                                food: 10,
+                                                food: 0,
                                                 reproduce: false,
                                             }),
                                         });
